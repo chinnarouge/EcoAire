@@ -44,6 +44,80 @@
     return '<span class="attr-badge attr-' + a + '">' + (labels[a] || a) + "</span>";
   }
 
+  function verdictLegendHtml() {
+    var items = [
+      { cls: "supports", bg: "#dcfce7", label: "Supports" },
+      { cls: "contradicts", bg: "#fee2e2", label: "Contradicts" },
+      { cls: "mixed", bg: "#fef9c3", label: "Mixed" },
+      { cls: "neutral", bg: "#f3f4f6", label: "Neutral" },
+      { cls: "not_tested", bg: "#f9fafb", label: "Not tested" }
+    ];
+    return '<div class="verdict-legend">' + items.map(function (it) {
+      return '<span class="verdict-legend-item">' +
+        '<span class="verdict-legend-swatch" style="background:' + it.bg + '"></span>' +
+        it.label + '</span>';
+    }).join("") + '</div>';
+  }
+
+  function buildStudyChart() {
+    var studies = DATA.studies;
+    var rowH = 44, barH = 28, gap = 8, labelW = 160, barArea = 500;
+    var subCodes = ["HAI", "ANI", "P HA"];
+    var totalRows = 0;
+    studies.forEach(function () { totalRows += subCodes.length; });
+
+    var svgW = labelW + barArea + 20;
+    var svgH = totalRows * (rowH + gap) + studies.length * 24 + 20;
+
+    var verdictColors = {
+      supports: "#059669", contradicts: "#dc2626", mixed: "#d97706",
+      neutral: "#64748b", not_tested: "#e2e8f0"
+    };
+    var verdictWidths = {
+      supports: 0.9, contradicts: 0.75, mixed: 0.6,
+      neutral: 0.3, not_tested: 0.1
+    };
+
+    var svg = '<svg width="100%" viewBox="0 0 ' + svgW + ' ' + svgH + '" style="max-width:' + svgW + 'px">';
+    var y = 10;
+
+    studies.forEach(function (s) {
+      var shortName = s.authors.split(",")[0] + " (" + s.year + ")";
+
+      // Study group header
+      svg += '<text x="0" y="' + (y + 14) + '" style="font-size:13px;font-weight:700;fill:#0f172a">' + esc(shortName) + '</text>';
+      svg += '<circle cx="' + (labelW + barArea + 10) + '" cy="' + (y + 10) + '" r="5" fill="' + s.color + '"/>';
+      y += 24;
+
+      subCodes.forEach(function (code) {
+        var analysis = s.hoce_analyses.find(function (h) { return h.hypothesis_id === code; });
+        var verdict = analysis ? analysis.verdict : "not_tested";
+        var color = verdictColors[verdict] || "#e2e8f0";
+        var w = (verdictWidths[verdict] || 0.1) * barArea;
+        var textColor = verdict === "not_tested" ? "#94a3b8" : "#fff";
+        var verdictLabel = verdict.replace("_", " ");
+
+        // Label
+        svg += '<text x="20" y="' + (y + rowH / 2 + 5) + '" style="font-size:12px;fill:#475569;font-weight:500">' + code + '</text>';
+
+        // Bar
+        svg += '<rect x="' + labelW + '" y="' + (y + (rowH - barH) / 2) + '" width="' + w + '" height="' + barH + '" rx="6" fill="' + color + '"/>';
+
+        // Verdict text inside or next to bar
+        if (w > 70) {
+          svg += '<text x="' + (labelW + 12) + '" y="' + (y + rowH / 2 + 5) + '" style="font-size:11px;fill:' + textColor + ';font-weight:600;text-transform:uppercase;letter-spacing:0.5px">' + verdictLabel + '</text>';
+        } else {
+          svg += '<text x="' + (labelW + w + 8) + '" y="' + (y + rowH / 2 + 5) + '" style="font-size:11px;fill:#475569;font-weight:500">' + verdictLabel + '</text>';
+        }
+
+        y += rowH + gap;
+      });
+    });
+
+    svg += '</svg>';
+    return '<div class="chart-container">' + svg + '</div>';
+  }
+
   function contextItem(label, value) {
     if (!value) return "";
     return (
@@ -112,6 +186,45 @@
       })
       .join("");
 
+    // Stat cards
+    var subHypCodes = hyp.sub_hypotheses.map(function (sh) { return sh.code; });
+    var testedCount = 0;
+    DATA.studies.forEach(function (s) {
+      s.hoce_analyses.forEach(function (h) {
+        if (h.verdict !== "not_tested") testedCount++;
+      });
+    });
+
+    var statCards =
+      '<div class="stat-cards">' +
+      '<div class="stat-card"><div class="stat-number">' + DATA.studies.length + '</div><div class="stat-label">Studies analyzed</div></div>' +
+      '<div class="stat-card"><div class="stat-number">' + subHypCodes.length + '</div><div class="stat-label">Sub-hypotheses</div></div>' +
+      '<div class="stat-card"><div class="stat-number">' + testedCount + '</div><div class="stat-label">Tests performed</div></div>' +
+      '<div class="stat-card"><div class="stat-number">' + (DATA.comparisons ? DATA.comparisons.length : 0) + '</div><div class="stat-label">Comparisons</div></div>' +
+      '</div>';
+
+    // Verdict matrix
+    var matrixHeader = "<th></th>" + subHypCodes.map(function (c) { return "<th>" + c + "</th>"; }).join("");
+    var matrixRows = DATA.studies.map(function (s) {
+      var cells = subHypCodes.map(function (code) {
+        var analysis = s.hoce_analyses.find(function (h) { return h.hypothesis_id === code; });
+        if (!analysis) return '<td class="vm-cell vm-not_tested" data-tooltip="Not tested in this study">—</td>';
+        var v = analysis.verdict;
+        var tip = esc(s.authors.split(",")[0]) + ": " + code + " " + v.replace("_", " ");
+        return '<td class="vm-cell vm-' + v + '" data-tooltip="' + tip + '">' + v.replace("_", " ") + '</td>';
+      }).join("");
+      return "<tr><td>" +
+        '<span class="study-color-dot" style="background:' + s.color + '"></span>' +
+        esc(s.authors.split(",")[0]) + " (" + s.year + ")</td>" + cells + "</tr>";
+    }).join("");
+
+    var matrixHtml =
+      '<section><h3>Verdict Matrix</h3>' +
+      '<div class="comparison-wrapper"><table class="verdict-matrix">' +
+      "<thead><tr>" + matrixHeader + "</tr></thead>" +
+      "<tbody>" + matrixRows + "</tbody></table></div></section>";
+
+    // Study cards
     var cards = DATA.studies
       .map(function (s) {
         var verdicts = s.hoce_analyses
@@ -148,8 +261,12 @@
       '<p style="font-size:0.85rem;color:var(--muted)">Source: <a href="' +
       esc(hyp.source_url) + '" target="_blank">' + esc(hyp.source_name) + "</a></p>" +
       "</section>" +
+      statCards +
       "<section><h3>Sub-hypotheses</h3>" + subHyps + "</section>" +
       "<section><h3>Predictions</h3><ul>" + predictions + "</ul></section>" +
+      matrixHtml +
+      verdictLegendHtml() +
+      '<section><h3>Verdicts by Study</h3>' + buildStudyChart() + '</section>' +
       '<section><h3>Studies</h3><div class="study-cards">' + cards + "</div></section>";
   }
 
@@ -186,11 +303,25 @@
       return;
     }
 
+    var speciesTable = "";
+    if (study.species && study.species.length) {
+      var speciesRows = study.species.map(function (sp) {
+        var roleClass = "role-" + (sp.role || "").replace(/\s/g, "_");
+        return "<tr><td><em>" + esc(sp.scientific_name) + "</em></td>" +
+          "<td>" + esc(sp.common_name || "—") + "</td>" +
+          '<td><span class="role-badge ' + roleClass + '">' + esc((sp.role || "").replace(/_/g, " ")) + "</span></td></tr>";
+      }).join("");
+      speciesTable =
+        '<section><h3>Species</h3>' +
+        '<table class="data-table"><thead><tr><th>Scientific name</th><th>Common name</th><th>Role</th></tr></thead>' +
+        '<tbody>' + speciesRows + '</tbody></table></section>';
+    }
+
     var speciesHtml = study.species
       .map(function (sp) {
         return "<em>" + esc(sp.scientific_name) + "</em>" +
           (sp.common_name ? " (" + esc(sp.common_name) + ")" : "") +
-          " — " + esc(sp.role);
+          " · " + esc(sp.role);
       })
       .join("<br>");
 
@@ -265,6 +396,7 @@
           "</ul></div>"
         : "") +
       "</section>" +
+      speciesTable +
       hoceHtml +
       hikHtml;
   }
@@ -369,6 +501,7 @@
     var headerCells = studies
       .map(function (s) {
         return '<th style="border-top:3px solid ' + s.color + '">' +
+          '<span class="study-color-dot" style="background:' + s.color + '"></span>' +
           esc(s.authors.split(",")[0]) + " (" + s.year + ")</th>";
       })
       .join("");
@@ -431,10 +564,10 @@
 
       '<section class="about-section"><h3>HOCE Framework</h3>' +
       "<p>Each study is analyzed using the HOCE framework:</p><ul>" +
-      "<li><strong>H — Hypothesis:</strong> How the study frames and interprets the ERH</li>" +
-      "<li><strong>O — Operationalization:</strong> How the study tests the hypothesis (variables, design)</li>" +
-      "<li><strong>C — Context:</strong> Study system, species, locations, timescales</li>" +
-      "<li><strong>E — Evidence:</strong> Key findings and their relation to the hypothesis</li>" +
+      "<li><strong>H</strong> Hypothesis: How the study frames and interprets the ERH</li>" +
+      "<li><strong>O</strong> Operationalization: How the study tests the hypothesis (variables, design)</li>" +
+      "<li><strong>C</strong> Context: Study system, species, locations, timescales</li>" +
+      "<li><strong>E</strong> Evidence: Key findings and their relation to the hypothesis</li>" +
       "</ul></section>" +
 
       '<section class="about-section"><h3>Attribution Layers</h3>' +
@@ -443,7 +576,7 @@
       '<section class="about-section"><h3>Data Sources</h3><ul>' +
       "<li>Three freshwater ecology publications testing the ERH</li>" +
       '<li><a href="' + esc(DATA.hypotheses[0].source_url) + '" target="_blank">' +
-      esc(DATA.hypotheses[0].source_name) + "</a> — hypothesis network and sub-hypothesis classification</li>" +
+      esc(DATA.hypotheses[0].source_name) + "</a>: hypothesis network and sub-hypothesis classification</li>" +
       "<li>Structured extraction via HOCE framework</li>" +
       "</ul></section>" +
 
