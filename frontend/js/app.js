@@ -202,8 +202,23 @@
 
     var hikHtml = "";
     if (study.hik_annotations && study.hik_annotations.length) {
+      var bySubHyp = {};
+      study.hik_annotations.forEach(function (a) {
+        if (!bySubHyp[a.sub_hypothesis]) bySubHyp[a.sub_hypothesis] = {};
+        bySubHyp[a.sub_hypothesis][a.annotation_source] = a.verdict;
+      });
+      var hasDisagreement = Object.keys(bySubHyp).some(function (sh) {
+        var v = bySubHyp[sh];
+        return v.expert && v.our_classification && v.expert !== v.our_classification;
+      });
+
       hikHtml =
         "<section><h3>Hi-K Annotations</h3>" +
+        (hasDisagreement
+          ? '<p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem">' +
+            "Expert and pipeline assessments may differ in degree. Both are shown for transparency." +
+            "</p>"
+          : "") +
         study.hik_annotations
           .map(function (a) {
             return (
