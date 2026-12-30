@@ -216,7 +216,7 @@
         "<section><h3>Hi-K Annotations</h3>" +
         (hasDisagreement
           ? '<p style="font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem">' +
-            "Expert and pipeline assessments may differ in degree. Both are shown for transparency." +
+            "Expert and pipeline assessments are independent interpretations of the study evidence; differences are shown for comparison." +
             "</p>"
           : "") +
         study.hik_annotations
