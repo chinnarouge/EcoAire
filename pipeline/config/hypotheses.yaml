@@ -1,0 +1,33 @@
+- id: erh
+  name: Enemy Release Hypothesis
+  abbreviation: ERH
+  definition: >
+    The absence of natural enemies (parasites, pathogens, predators) in an
+    exotic range contributes to the invasion success of introduced species.
+  source:
+    name: Hi Knowledge Invasion Biology Hypothesis Network
+    url: https://v2020.hi-knowledge.org/invasion-biology/
+  sub_hypotheses:
+    - code: HAI
+      comparison: Aliens in native vs. invaded range
+      indicator: Infestation
+      description: >
+        Invasive species harbour fewer parasites in their invaded range
+        than in their native range.
+    - code: ANI
+      comparison: Aliens vs. natives in invaded range
+      indicator: Infestation
+      description: >
+        Invasive species harbour fewer parasites than native species
+        in the invaded range.
+    - code: P HA
+      comparison: Aliens in native vs. invaded range
+      indicator: Performance
+      description: >
+        Invasive species show better performance in invaded range than
+        in native range, in relation to parasitism.
+  predictions:
+    - Fewer parasite species in invaded range than native range
+    - Specialist parasites from native range absent in invaded range
+    - Generalist parasites have smaller impact on exotic species than on natives
+    - No increase in parasitism over time since introduction

@@ -1,0 +1,23 @@
+hypothesis_id: erh
+study_ids: [kvach2008, lacerda2013, tierney2020]
+
+dimensions:
+  - id: diff_1_interpretation_of_release
+    dimension: Interpretation of enemy release (prediction and mechanism)
+    type: meaning
+
+  - id: diff_2_comparison_scope
+    dimension: Scope of comparisons tested
+    type: scope
+
+  - id: diff_3_diversity_metrics
+    dimension: Parasite diversity metrics
+    type: measurement
+
+  - id: diff_4_native_range_data
+    dimension: Native range data source
+    type: methodological
+
+  - id: diff_5_taxonomic_scope
+    dimension: Parasite taxonomic scope
+    type: scope

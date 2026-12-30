@@ -1,0 +1,65 @@
+# page_offset: printed_page = pdf_page_index + page_offset
+# pdf_page_index is 0-based (first PDF page = index 0)
+# pdf paths are relative to the project root
+
+- id: kvach2008
+  pdf: "Research_Papers/Metazoan Parasites of Introduced Round and Tubenose Gobies in.pdf"
+  color: "#3D405B"
+  hypothesis_ids: [erh]
+  page_offset: 23
+  citation:
+    authors: Yuriy Kvach, Carol A. Stepien
+    year: 2008
+    title: >
+      Metazoan Parasites of Introduced Round and Tubenose Gobies in the
+      Great Lakes: Support for the "Enemy Release Hypothesis"
+    journal: Journal of Great Lakes Research
+    volume: "34"
+    pages: "23-35"
+    doi: "10.3394/0380-1330(2008)34[23:MPOIRA]2.0.CO;2"
+  expert_annotations:
+    - sub_hypothesis: HAI
+      verdict: Supported
+      workbook_row: 86
+
+- id: lacerda2013
+  pdf: "Research_Papers/Lacerdaetal2013-PRes.pdf"
+  color: "#E07A5F"
+  hypothesis_ids: [erh]
+  page_offset: 279
+  citation:
+    authors: Ana C. F. Lacerda, Ricardo M. Takemoto, Robert Poulin, Gilberto C. Pavanelli
+    year: 2013
+    title: >
+      Parasites of the fish Cichla piquiti (Cichlidae) in native and invaded
+      Brazilian basins: release not from the enemy, but from its effects
+    journal: Parasitology Research
+    volume: "112"
+    pages: "279-288"
+    doi: "10.1007/s00436-012-3135-z"
+  expert_annotations:
+    - sub_hypothesis: ANI
+      verdict: Undecided
+      workbook_row: 182
+    - sub_hypothesis: HAI
+      verdict: Questioned
+      workbook_row: 183
+    - sub_hypothesis: P HA
+      verdict: Supported
+      workbook_row: 184
+
+- id: tierney2020
+  pdf: "Research_Papers/evidence-for-enemy-release-in-invasive-common-dace-leuciscus-leuciscus-in-ireland-a-helminth-community-survey-and-systematic-review.pdf"
+  color: "#81B29A"
+  hypothesis_ids: [erh]
+  page_offset: 1
+  citation:
+    authors: P. A. Tierney, J. M. Caffrey, S. M. Matthews, E. Costantini, C. V. Holland
+    year: 2020
+    title: >
+      Evidence for enemy release in invasive common dace Leuciscus leuciscus
+      in Ireland: a helminth community survey and systematic review
+    journal: Journal of Helminthology
+    volume: "94, e191"
+    pages: "1-10"
+    doi: "10.1017/S0022149X20000759"
