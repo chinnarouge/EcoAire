@@ -138,6 +138,16 @@ The cross-study comparisons and Hi-K annotations are both generated in code from
 
 The pipeline includes an automated quality check (step 6). Quote proximity (76/77, 98%) checks whether a 30-character prefix of each cited quote appears on the cited page plus or minus one. This is a consistency check, not a factual accuracy claim. Expert alignment (2/4, 50%) compares pipeline verdicts against Hi-K workbook annotations. The two disagreements (Lacerda HAI and ANI) are differences in degree -- "Questioned" vs "Refuted", "Undecided" vs "Questioned" -- not outright contradictions.
 
+## Future scope
+
+- **Scaling to new papers.** The pipeline already supports adding papers (drop PDF, add YAML entry, run). A natural next step is a frontend interface where users upload a PDF and select a hypothesis from Hi-K, triggering extraction and HOCE analysis without editing config files.
+- **Study selection and filtering.** With more papers, the app would need filtering by sub-hypothesis, verdict, species, ecosystem, or geographic region -- letting researchers find studies relevant to their question instead of browsing all of them.
+- **Broader hypothesis coverage.** The current app covers the ERH. The Hi-K network contains dozens of invasion biology hypotheses (Biotic Resistance, Novel Weapons, EICA). The same HOCE pipeline could be applied to any of them, with the hypothesis config and comparison dimensions swapped out.
+- **Richer cross-study analysis.** The comparison view currently uses five fixed dimensions. With more papers, automated clustering (e.g., by methods, geographic overlap, or taxonomic scope) could surface patterns that manual dimensions miss.
+- **Collaborative annotation.** Expert annotations currently come from the Hi-K workbook. A built-in annotation interface would let domain experts review, correct, or extend pipeline-generated HOCE analyses directly in the app.
+- **Citation graph and context.** Papers cite each other and share foundational references (Torchin et al. 2003, Keane & Crawley 2002). Visualizing citation relationships and shared theoretical framing would add another layer of cross-study context.
+- **Statistical meta-analysis.** The pipeline already extracts effect sizes and p-values. Aggregating these across studies for formal meta-analytic summaries (forest plots, heterogeneity measures) would move beyond qualitative comparison.
+
 ## AI tools disclosure
 
 Claude (Anthropic) was used as a coding assistant during development -- writing the pipeline, frontend, and project configuration. All architectural decisions, paper selection, comparison dimensions, and research interpretation were done by me. The code was reviewed and edited throughout.
