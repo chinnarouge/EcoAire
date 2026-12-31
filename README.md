@@ -19,9 +19,14 @@ HOCE claims include an attribution layer (extracted from text, author's own conc
 
 ### Screenshots
 
-| Overview | Studies | Comparison |
-|----------|---------|------------|
-| ![Overview](screenshorts/image.png) | ![Studies](screenshorts/image_2.png) | ![Comparison](screenshorts/image_3.png) |
+<p><strong>Overview</strong></p>
+<img src="screenshorts/image.png" width="700" alt="Overview page">
+
+<p><strong>Studies</strong></p>
+<img src="screenshorts/image_2.png" width="700" alt="Studies page">
+
+<p><strong>Comparison</strong></p>
+<img src="screenshorts/image_3.png" width="700" alt="Comparison page">
 
 ## Publications
 
