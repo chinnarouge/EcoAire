@@ -1417,7 +1417,7 @@ const DATA = {
         },
         {
           "study_id": "lacerda2013",
-          "value": "Invasive species harbour fewer parasites in their invaded range than in their native range; Invasive species harbour fewer parasites than native species in the invaded range; Invasive species show better performance in invaded range than in native range, in relation to parasitism",
+          "value": "Release not from the enemy, but from its effects: parasites were not fewer in the invaded range, but their impact on host condition was reduced.",
           "status": "applicable",
           "source_refs": [],
           "finding_ids": []

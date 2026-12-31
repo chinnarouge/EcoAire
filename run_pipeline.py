@@ -585,10 +585,10 @@ def derive_comparison_value(dim_id, study):
     tested = [h for h in hoce_list if h.get("verdict") != "not_tested"]
 
     if dim_id == "diff_1_interpretation_of_release":
-        parts = []
-        for h in tested:
-            parts.append(h.get("hypothesis", {}).get("summary", ""))
-        return "; ".join(p for p in parts if p) or "Not specified"
+        # Use the first tested analysis's hypothesis summary (not all three concatenated)
+        if tested:
+            return tested[0].get("hypothesis", {}).get("summary", "Not specified")
+        return "Not specified"
 
     elif dim_id == "diff_2_comparison_scope":
         codes = set()

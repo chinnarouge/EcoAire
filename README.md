@@ -15,32 +15,32 @@ Each paper is analyzed through the HOCE framework:
 
 The comparison view puts the three studies side by side across five dimensions derived from their HOCE data: how they interpret the hypothesis, which sub-hypotheses they test, how they measure parasitism, their methodological approach, and what taxonomic scope they cover.
 
-HOCE claims include an attribution layer (extracted from text, author's own conclusion, Hi-K annotation, or our comparison) and are linked to pages and sections in the source PDFs where the pipeline found supporting text.
+HOCE claims include an attribution layer (extracted from text, author's own conclusion, Hi-K annotation, or our comparison) and are cited with page/section references and excerpts from the source PDFs.
 
 ### Screenshots
 
 <p><strong>Overview</strong></p>
-<img src="screenshorts/image.png" width="700" alt="Overview page">
+<img src="screenshots/image.png" width="700" alt="Overview page">
 
 <p><strong>Studies</strong></p>
-<img src="screenshorts/image_2.png" width="700" alt="Studies page">
+<img src="screenshots/image_2.png" width="700" alt="Studies page">
 
 <p><strong>Comparison</strong></p>
-<img src="screenshorts/image_3.png" width="700" alt="Comparison page">
+<img src="screenshots/image_3.png" width="700" alt="Comparison page">
 
 ## Publications
 
 1. **Kvach & Stepien (2008).** Metazoan Parasites of Introduced Round and Tubenose Gobies in the Great Lakes: Support for the "Enemy Release Hypothesis." *Journal of Great Lakes Research* 34, 23--35. DOI: [10.3394/0380-1330(2008)34[23:MPOIRA]2.0.CO;2](https://doi.org/10.3394/0380-1330(2008)34[23:MPOIRA]2.0.CO;2)
 
-2. **Lacerda et al. (2013).** Parasites of the fish *Cichla piquiti* (Cichlidae) in native and invaded Brazilian basins: release not from the enemy, but from its effects. *Parasitology Research* 112, 279--288. DOI: [10.1007/s00436-012-3135-z](https://doi.org/10.1007/s00436-012-3135-z)
+2. **Lacerda, A. C. F., Takemoto, R. M., Poulin, R. & Pavanelli, G. C. (2013).** Parasites of the fish *Cichla piquiti* (Cichlidae) in native and invaded Brazilian basins: release not from the enemy, but from its effects. *Parasitology Research* 112, 279--288. DOI: [10.1007/s00436-012-3135-z](https://doi.org/10.1007/s00436-012-3135-z)
 
-3. **Tierney et al. (2020).** Evidence for enemy release in invasive common dace *Leuciscus leuciscus* in Ireland: a helminth community survey and systematic review. *Journal of Helminthology* 94, e191, 1--10. DOI: [10.1017/S0022149X20000759](https://doi.org/10.1017/S0022149X20000759)
+3. **Tierney, P. A., Caffrey, J. M., Matthews, S. M., Costantini, E. & Holland, C. V. (2020).** Evidence for enemy release in invasive common dace *Leuciscus leuciscus* in Ireland: a helminth community survey and systematic review. *Journal of Helminthology* 94, e191, 1--10. DOI: [10.1017/S0022149X20000759](https://doi.org/10.1017/S0022149X20000759)
 
 The ERH and its sub-hypotheses (HAI, ANI, P HA) were selected from the [Hi-K Invasion Biology Hypothesis Network](https://v2020.hi-knowledge.org/invasion-biology/).
 
 ## Running it
 
-The frontend is plain HTML/CSS/JS with no build step. Just open `frontend/index.html` in a browser.
+The frontend is plain HTML/CSS/JS with no build step. Just open `frontend/index.html` in a browser. The app reads from `frontend/js/data.js`, which is committed to the repo -- no API key needed to view the app.
 
 ### Re-running the pipeline
 
@@ -61,7 +61,7 @@ python run_pipeline.py --force    # re-runs everything from scratch (hits API)
 
 The pipeline needs an API key because two steps call Claude: (1) vision OCR renders scanned PDF pages as images and sends them for text extraction, and (2) the HOCE interpretation step sends pre-extracted sections (~4,000--5,500 tokens per paper) for structured analysis. Everything else -- section splitting, species detection, statistics extraction, comparisons, annotations, evaluation -- is handled by code with no API calls.
 
-Cached results live in `pipeline/extracted/` (text extraction) and `pipeline/output/` (LLM interpretation). These are gitignored, so each clone starts fresh and needs one API run. After that, re-runs are instant.
+Cached results live in `pipeline/extracted/` (text extraction) and `pipeline/output/` (LLM interpretation). These are gitignored, so a fresh clone won't have them -- but the app works without them because `frontend/js/data.js` is committed. An API key is only needed if you want to regenerate the data.
 
 **Azure AI Foundry:** If you're using Azure-hosted Claude instead of the direct Anthropic API, add `ANTHROPIC_FOUNDRY_BASE_URL` to your `.env` file. See `.env.example` for the format.
 
