@@ -17,6 +17,12 @@ The comparison view puts the three studies side by side across five dimensions d
 
 HOCE claims include an attribution layer (extracted from text, author's own conclusion, Hi-K annotation, or our comparison) and are linked to pages and sections in the source PDFs where the pipeline found supporting text.
 
+### Screenshots
+
+| Overview | Studies | Comparison |
+|----------|---------|------------|
+| ![Overview](screenshorts/image.png) | ![Studies](screenshorts/image_2.png) | ![Comparison](screenshorts/image_3.png) |
+
 ## Publications
 
 1. **Kvach & Stepien (2008).** Metazoan Parasites of Introduced Round and Tubenose Gobies in the Great Lakes: Support for the "Enemy Release Hypothesis." *Journal of Great Lakes Research* 34, 23--35. DOI: [10.3394/0380-1330(2008)34[23:MPOIRA]2.0.CO;2](https://doi.org/10.3394/0380-1330(2008)34[23:MPOIRA]2.0.CO;2)
