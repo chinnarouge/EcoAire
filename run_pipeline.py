@@ -608,12 +608,10 @@ def derive_comparison_value(dim_id, study):
         return ", ".join(v for v in variables if v) or "Not specified"
 
     elif dim_id == "diff_4_native_range_data":
-        methods = []
-        for h in tested:
-            m = h.get("methods", "")
-            if m:
-                methods.append(m[:200])
-        return "; ".join(methods) or "Not specified"
+        sd = study.get("study_design", "")
+        if sd:
+            return sd[:250]
+        return "Not specified"
 
     elif dim_id == "diff_5_taxonomic_scope":
         # Describe parasite taxa examined, not host species
@@ -648,7 +646,7 @@ def derive_explanation(dim_id, per_study):
             "native vs invaded range (HAI), aliens vs natives (ANI), or host performance (P HA).",
         "diff_3_diversity_metrics":
             "All studies measure parasite diversity but use different mathematical formulations "
-            "— species richness, diversity indices, or faunal similarity measures.",
+            ": species richness, diversity indices, or faunal similarity measures.",
         "diff_4_native_range_data":
             "Studies obtain native range comparison data through different methods: "
             "published literature, direct field sampling, or systematic review.",

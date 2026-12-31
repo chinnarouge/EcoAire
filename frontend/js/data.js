@@ -1506,14 +1506,14 @@ const DATA = {
       "per_study": [
         {
           "study_id": "kvach2008",
-          "value": "Parasitological dissection and examination of gobies from 4 Great Lakes localities; comparison with published Eurasian parasite data using analogous protocols. Skin, fins, gills, muscles, brain, eyes,",
+          "value": "Comparative parasitological survey across invaded range with literature-based comparison to native range parasites",
           "status": "applicable",
           "source_refs": [],
           "finding_ids": []
         },
         {
           "study_id": "lacerda2013",
-          "value": "GLM analyses of parasite abundance and host condition; comparison of parasite species richness and community composition between native and invaded ranges; Statistical comparison of parasite abundances between invasive C. piquiti and native predators H. malabaricus and R. vulpinus in the invaded Paraná River basin; GLM with host condition as response variable and parasite abundances as predictors, including interaction terms; comparisons between native (Tocantins) and invaded (Paraná) localities",
+          "value": "Comparative field survey: native vs invaded range for the invasive host, plus comparison with native predatory fish in invaded range",
           "status": "applicable",
           "source_refs": [],
           "finding_ids": []

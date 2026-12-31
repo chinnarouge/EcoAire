@@ -3,7 +3,9 @@
 **Project:** EcoAIRE (TIB) | Ref. 44/2026
 **Date:** 2026-12-23
 **Hypothesis:** Enemy Release Hypothesis (ERH)
-**Status:** Pre-implementation research verification
+**Status:** Historical snapshot (pre-implementation)
+
+> **Note:** This document was written before implementation began. Some open questions (e.g., Kvach OCR approach) have since been resolved: the pipeline uses Claude Vision for scanned PDFs. See the README for the current architecture.
 
 ---
 

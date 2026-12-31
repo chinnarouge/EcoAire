@@ -74,8 +74,8 @@
       neutral: "#64748b", not_tested: "#e2e8f0"
     };
     var verdictWidths = {
-      supports: 0.9, contradicts: 0.75, mixed: 0.6,
-      neutral: 0.3, not_tested: 0.1
+      supports: 0.8, contradicts: 0.8, mixed: 0.8,
+      neutral: 0.8, not_tested: 0.15
     };
 
     var svg = '<svg width="100%" viewBox="0 0 ' + svgW + ' ' + svgH + '" style="max-width:' + svgW + 'px">';
@@ -263,7 +263,9 @@
       "</section>" +
       statCards +
       "<section><h3>Sub-hypotheses</h3>" + subHyps + "</section>" +
-      "<section><h3>Predictions</h3><ul>" + predictions + "</ul></section>" +
+      "<section><h3>Predictions</h3>" +
+      '<p style="font-size:0.85rem;color:var(--muted)">From the ERH literature as cited by the studies (Torchin et al. 2003; Keane &amp; Crawley 2002).</p>' +
+      "<ul>" + predictions + "</ul></section>" +
       matrixHtml +
       verdictLegendHtml() +
       '<section><h3>Verdicts by Study</h3>' + buildStudyChart() + '</section>' +
@@ -501,8 +503,9 @@
     var headerCells = studies
       .map(function (s) {
         return '<th style="border-top:3px solid ' + s.color + '">' +
+          '<a href="#studies/' + s.id + '" style="color:inherit;text-decoration:underline dotted">' +
           '<span class="study-color-dot" style="background:' + s.color + '"></span>' +
-          esc(s.authors.split(",")[0]) + " (" + s.year + ")</th>";
+          esc(s.authors.split(",")[0]) + " (" + s.year + ")</a></th>";
       })
       .join("");
 
@@ -538,7 +541,7 @@
     app.innerHTML =
       "<section><h2>Cross-Study Comparison</h2>" +
       "<p>How the three studies differ in their approach to testing the ERH.</p>" +
-      '<p style="font-size:0.8rem;color:var(--muted)">Automatically derived from extracted study data; not independently verified.</p>' +
+      '<p style="font-size:0.8rem;color:var(--muted)">Derived from each study\'s HOCE analysis. Click study names to see source references.</p>' +
       '<div class="comparison-wrapper"><table class="comparison-table">' +
       "<thead><tr><th>Dimension</th>" + headerCells + "</tr></thead>" +
       "<tbody>" + rows + "</tbody></table></div></section>";
